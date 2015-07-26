@@ -1,6 +1,3 @@
-How to import a new instrument and dataset
-==========================================
-
 Let's say you want to add an instrument in the language Wugese and the form WS (Words & Sentences),
 and a dataset using that instrument that's from Dr. Dax.
 
