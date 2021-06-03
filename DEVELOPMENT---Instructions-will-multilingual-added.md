@@ -90,11 +90,14 @@ Dataset
             - __this is how the dataset's fields get mapped &mdash; it's tricky and important to get right __
         - `group`: whether this field should be associated with the administration, the child, or the data table for the instrument
             - one of `admin`, `child`, or `item`
+            - `conditions` are associated with a `child` and `languages` are associated with an `admin`
         - `type`: how to treat the value(s) of this field
             - `study_id`, `study_momed`: value as is
             - `birth_order`, `data_age`: value is made into an integer
             - `date_of_birth`, `date_of_test`: value is made into date
             - `ethnicity`, `sex`, `mom_ed`, any type in `group=item`: value is mapped using value mapping
+            - `condition`: value is linked to a `condition` already held in the database based on the text in the field.  If the text differs at all, (capitalisation, for example) a new `condition` record will be created in the database.  Please ensure you have and use the existing conditions where possible
+            - `language`: this is a semi-colon (;) separated filed which contains the language (a text string), proportion of time on the language (an integer between 0 and 100) and am age of acquisition (in months - an integer between 0 and 72).  An example would be French;70;5.
     - The values sheet/file is a mapping from the dataset's value to Wordbank's values, split by type, and should have the following columns:
         - `type`: one of the types in the field mapping sheet/file
         - `data_value`: the value option in the dataset
@@ -126,6 +129,8 @@ Dataset
             "file": "raw_data/Wugese_WS/WugeseWS_Dax.xlsx",
             "splitcol": false
         }
+
+     - `project_group` is an optional field within the dataset and is used to correlate children across different studies.  For example, if you are testing children across languages you may give them a French WS and English WS study to compare relative comprehension.  You would have 2 datasets.  By giving both datasets the same `project_group`, records with the same `study_id` will be treated as the same `child`.  If there is 1 record in each dataset for all children tested then 2 administrations will be created for each child.
 
     For csv files, the `file` field should be the path to `foo` above (e.g. `raw_data/Wugese_WS/WugeseWS_Dax.csv`). The `dataset` field allows adding multiple datasets from the same source, e.g. if Dr. Dax provided a norming dataset and another dataset. The `splitcol` field is normally `false`, but should be `true` for datasets that record WG production and comprehension in separate columns (these datasets must mark the production column of item `blicket` as `blicketp` and the comprehension column as `blicketu`).
 
