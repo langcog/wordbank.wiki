@@ -52,7 +52,7 @@ Instrument
 
 - Create a schema for this instrument by running
 
-        ./manage.py create_instrument_schemas -l Wugese -f WS
+        ./manage.py 02_create_instrument_schemas -l Wugese -f WS
 
 - Re-do database migrations by running
 
@@ -61,15 +61,15 @@ Instrument
 
 - Add the instrument to the instrument map table by running
 
-        ./manage.py populate_instrument
+        ./manage.py 03_populate_instrument
 
 - If this instrument has any new categories, add rows to `raw_data/categories.csv` with them and the correponding lexical categories and run
 
-        ./manage.py populate_category
+        ./manage.py 04_populate_category
 
 - Add the instrument's items to the word mapping table by running
 
-        ./manage.py populate_items -l Wugese -f WS
+        ./manage.py 05_populate_items -l Wugese -f WS
 
 
 Dataset
@@ -136,13 +136,13 @@ Dataset
 
 - Add this dataset to the source table by running
 
-        ./manage.py populate_source
+        ./manage.py 06_populate_dataset
 
 - Import the dataset by running one of
 
-        ./manage.py import_datasets -l Wugese -f WS
-        ./manage.py import_datasets --file raw_data/Wugese_WS/WugeseWS_Dax.xlsx
+        ./manage.py 07_import_datasets -l Wugese -f WS
+        ./manage.py 07_import_datasets --file raw_data/Wugese_WS/WugeseWS_Dax.xlsx
 
 - Cache vocabulary sizes for the dataset's instrument by running
 
-        ./manage.py populate_vocabulary_size -l Wugese -f WS
+        ./manage.py 08_populate_vocabulary_size -l Wugese -f WS
