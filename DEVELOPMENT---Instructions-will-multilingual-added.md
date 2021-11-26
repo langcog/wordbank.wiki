@@ -136,7 +136,7 @@ Dataset
 
 - Add this dataset to the source table by running
 
-        ./manage.py 06_populate_dataset
+        ./manage.py 06_populate_datasets
 
 - Import the dataset by running one of
 
