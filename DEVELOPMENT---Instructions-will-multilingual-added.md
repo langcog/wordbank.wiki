@@ -119,6 +119,9 @@ Dataset
 
                     [(u'understands', u'understands'), (u'produces', u'produces')]
 
+              This information is now ignored as some studies are allowing both `understands` and `produces` when the `[Wugese].csv` file only indicates `produces`.
+
+
 - Add the dataset to `static/json/datasets.json` with an entry such as
 
         {
