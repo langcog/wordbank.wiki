@@ -42,7 +42,6 @@ Instrument
         {
             "language": "Wugese",
             "form": "WS",
-            "form_type": "WS",
             "file": "raw_data/Wugese_WS/[Wugese_WS].xlsx",
             "age_min": 18,
             "age_max": 30,
