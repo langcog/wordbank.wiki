@@ -13,7 +13,7 @@ wb_version=22072022 # version you want goes here
 wget https://wordbank-versioning.s3.amazonaws.com/wordbank_${wordbank_version}.sql
 
 # set up .sql file into a MySQL database
-sudo mysql < wordbank-${wb_version}.sql
+sudo mysql < wordbank_${wb_version}.sql
 ```
 
 Once you have the database set up, you can access it from `wordbankr` by specifying the `db_args` that correspond to your local MySQL host, user, and password.
