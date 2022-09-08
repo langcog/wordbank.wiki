@@ -10,7 +10,7 @@ Then run the following commands:
 wb_version=22072022 # version you want goes here
 
 # download .sql file
-wget https://wordbank-versioning.s3.amazonaws.com/wordbank_${wordbank_version}.sql
+wget https://wordbank-versioning.s3.amazonaws.com/wordbank_${wb_version}.sql
 
 # set up .sql file into a MySQL database
 sudo mysql < wordbank_${wb_version}.sql
