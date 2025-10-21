@@ -103,9 +103,13 @@ Dataset
         - `data_value`: the value option in the dataset
         - `value`: the short form (e.g. `M`) of the corresponding value option in Wordbank. The sets of value options in Wordbank are:
 
+            - For `race`, defined in `common/models.py`
+
+                    (('A', 'Asian'), ('B', 'Black'), ('W', 'White'), ('O', 'Other/Mixed'))
+
             - For `ethnicity`, defined in `common/models.py`
 
-                    (('A', 'Asian'), ('B', 'Black'), ('H', 'Hispanic'), ('W', 'White'), ('O', 'Other/Mixed'))
+                    (('H', 'Hispanic'))
 
             - For `sex`, defined in `common/models.py`
 
